@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Card for Sampreeth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fbcce7; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; font-family: 'Dancing Script', cursive; }
+        .card { text-align: center; z-index: 100; background: rgba(255, 255, 255, 0.3); padding: 40px; border-radius: 50px; backdrop-filter: blur(10px); border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .cake { font-size: 100px; animation: bounce 2s infinite; }
+        .text { color: #c2185b; font-size: 3em; margin: 10px 0; }
+        
+        .Name { 
+            color: #ffffff; 
+            font-size: 6em; 
+            text-shadow: 0 0 20px #ff4081, 5px 5px 0px #c2185b; 
+            display: block; 
+            margin-top: 10px;
+        }
+
+        .music-btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            background: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            transition: transform 0.2s;
+        }
+        .music-btn:hover { transform: scale(1.1); background: #c2185b; }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .balloon { position: absolute; bottom: -150px; font-size: 50px; animation: floatUp 8s linear infinite; z-index: 1; }
+        @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-120vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <!-- Your Happy Birthday song file -->
+    <audio id="birthdayMusic" autoplay loop>
+        <source src="happybirthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <div class="cake">🎂</div>
+        <div class="text">Happy Birthday my Love!</div>
+        <div class="Name">Sampreeth</div>
+        <div style="font-size: 50px;">❤️❤️❤️</div>
+        <button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+    </div>
+
+    <script>
+        function toggleMusic() {
+            const music = document.getElementById('birthdayMusic');
+            const btn = document.querySelector('.music-btn');
+            if (music.paused) {
+                music.play();
+                btn.innerText = "⏸️ Pause Music";
+            } else {
+                music.pause();
+                btn.innerText = "🎵 Play Music";
+            }
+        }
+
+        function spawn() {
+            for (let i = 0; i < 20; i++) {
+                const b = document.createElement('div');
+                b.className = 'balloon';
+                b.innerText = ['🎈', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.animationDelay = Math.random() * 8 + 's';
+                document.body.appendChild(b);
+            }
+        }
+        spawn();
+    </script>
+</body>
+</html>
